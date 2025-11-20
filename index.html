@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PowerTechTronik – Aluguel e Serviços em Geradores</title>
+
+<!-- Fonte parecida com a do cartão -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --white: #ffffff;
+        --light: rgba(255,255,255,0.85);
+        --dark-bg: #0a0a0a;
+        --card-orange: #ffb36a;
+        --card-blue: #4d6fa3;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: var(--dark-bg);
+        color: var(--white);
+        overflow-x: hidden;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* ---------------- HERO ------------------ */
+    .hero {
+        position: relative;
+        height: 90vh;
+        width: 100%;
+        background: url("hero.jpg") no-repeat center top;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        animation: fadeIn 1.8s ease;
+        padding: 0 20px;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.75));
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+        max-width: 900px;
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 7vw, 68px);
+        font-weight: 700;
+        text-shadow: 0 0 20px rgba(255,255,255,0.6);
+        animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    .hero p {
+        font-size: clamp(16px, 3vw, 22px);
+        color: var(--light);
+        margin-top: 12px;
+        line-height: 1.4;
+    }
+
+    /* ---------- CTA buttons ----------- */
+    .cta {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 14px 28px;
+        background: var(--white);
+        color: #111;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: clamp(14px, 3vw, 18px);
+        transition: 0.3s;
+        min-width: 160px;
+    }
+
+    .btn:hover {
+        transform: scale(1.07);
+        background: var(--card-orange);
+        color: #000;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid var(--white);
+        color: var(--white);
+    }
+
+    .btn-outline:hover {
+        background: var(--white);
+        color: #000;
+    }
+
+    /* ---------------- SEÇÕES ------------------ */
+    section {
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: auto;
+        animation: fadeIn 1.5s ease;
+    }
+
+    h2 {
+        font-size: clamp(26px, 5vw, 38px);
+        text-align: center;
+        margin-bottom: 35px;
+        color: var(--card-orange);
+    }
+
+    .services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas fixas */
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+@media (max-width: 700px) {
+    .services {
+        grid-template-columns: 1fr; /* No celular vira 1 por linha */
+    }
+}
+
+
+    .service-box {
+        background: rgba(255,255,255,0.05);
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.12);
+        backdrop-filter: blur(4px);
+        transition: 0.3s;
+        min-height: 190px;
+    }
+
+    .service-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    .service-box h3 {
+        margin-bottom: 12px;
+        color: var(--white);
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .service-box p {
+        color: var(--light);
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+        text-align: center;
+        padding: 45px 20px;
+        color: var(--light);
+        font-size: 15px;
+        margin-top: 40px;
+    }
+
+    /* ---------------- ANIMAÇÕES ------------------ */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px rgba(255,255,255,0.4); }
+        to   { text-shadow: 0 0 25px rgba(255,255,255,1); }
+    }
+
+    /* ---------------- MOBILE TUNING ------------------ */
+    @media (max-width: 600px) {
+        .hero {
+            height: 78vh;
+            background-position: center top;
+        }
+
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .service-box {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- ---------------- HERO ---------------- -->
+<div class="hero" id="hero">
+    <div class="hero-content">
+        <h1>PowerTechTronik</h1>
+        <p>Assistência técnica em grupos geradores <br> <br> Aluguel, instalação, automação & retrofit</p>
+        
+        <div class="cta">
+            <a class="btn" href="#contato">Entrar em contato</a>
+            <a class="btn btn-outline" href="#servicos">Nossos serviços</a>
+        </div>
+    </div>
+</div>
+
+<!-- ---------------- SERVIÇOS ---------------- -->
+<section id="servicos">
+    <h2>Serviços</h2>
+
+    <div class="services">
+        <div class="service-box">
+            <h3>Aluguel de Geradores</h3>
+            <p>Geradores para obras, eventos e emergências. Entrega rápida, instalação segura e suporte técnico 24h.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>Instalação & Comissionamento</h3>
+            <p>Sistemas ATS, automação de partida/parada e integração com supervisórios para operação inteligente.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>Automação & Integração</h3>
+            <p>Sistemas ATS, automação de partida/parada e integração com supervisórios.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>Retrofit & Manutenção</h3>
+            <p>Atualização de painéis, substituição de componentes e manutenção preventiva ou corretiva.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ---------------- CONTATO ---------------- -->
+<section id="contato">
+    <h2>Contato</h2>
+
+    <div style="text-align:center; color: var(--light); font-size:18px;">
+        <p><strong>Marcelo Welsch</strong></p>
+        <p>📞 <a href="tel:+5511917761362" style="color: var(--white)"> (11) 91776-1362 </a></p>
+        <p>✉️ <a href="mailto:marsanwel7@gmail.com" style="color: var(--white)">marsanwel7@gmail.com</a></p>
+        <p style="margin-top: 10px;">Atendimento 24h</p>
+    </div>
+</section>
+
+<footer>
+    © <span id="year"></span> PowerTechTronik — Todos os direitos reservados.
+</footer>
+
+<script>
+    // Ano automático
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Parallax suave no banner
+    window.addEventListener("scroll", () => {
+        const hero = document.getElementById("hero");
+        let scrollPos = window.scrollY / 4;
+        hero.style.backgroundPositionY = scrollPos + "px";
+    });
+</script>
+
+</body>
+</html>
